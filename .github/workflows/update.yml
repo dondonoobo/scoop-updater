@@ -7,6 +7,11 @@ on:
 permissions:
   contents: write
 
+# ミラー更新とマニフェスト push の競合を防ぐため、実行を直列化する
+concurrency:
+  group: update-scoop-manifests
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: windows-latest
@@ -41,8 +46,8 @@ jobs:
           iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
           echo "$env:USERPROFILE\scoop\shims" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
-      # 4) マニフェストの checkver/autoupdate を実行
-      #    標準的な更新は checkver に任せ、特殊な PuTTY ミラーだけスクリプトで処理する
+      # 4) マニフェストの checkver/autoupdate とミラー更新を実行
+      #    標準的な更新は checkver に任せ、特殊な PuTTY / FBNeo ミラーはスクリプトで処理する
       - name: Run updaters
         shell: pwsh
         env:
@@ -57,10 +62,11 @@ jobs:
 
           # checkver を持つマニフェストを自動検出する。
           # putty-ranvis は ranvis の User-Agent 制限に対応するため、
-          # 独自ミラーを個別に実行する（ここでは除外）。
+          # fbneo-nightly は可変URLのnightlyをハッシュ検証可能にするため、
+          # それぞれ独自ミラーを個別に実行する（ここでは除外）。
           $apps = @()
           Get-ChildItem (Join-Path $manifestRoot 'bucket') -Filter '*.json' | ForEach-Object {
-            if ($_.BaseName -eq 'putty-ranvis') { return }
+            if ($_.BaseName -in @('putty-ranvis', 'fbneo-nightly')) { return }
             try {
               $manifest = Get-Content $_.FullName -Raw -ErrorAction Stop | ConvertFrom-Json
               if ($manifest.checkver) { $apps += $_.BaseName }
@@ -72,6 +78,11 @@ jobs:
           $updaters = @()
           foreach ($app in $apps) {
             $updaters += @{ Name = $app; Type = 'checkver' }
+          }
+          $updaters += @{
+            Name = 'update-fbneo-nightly.ps1'
+            Type = 'script'
+            Path = "$env:GITHUB_WORKSPACE\updater\scripts\update-fbneo-nightly.ps1"
           }
           $updaters += @{
             Name = 'update-putty-ranvis.ps1'
@@ -180,6 +191,18 @@ jobs:
           else
             echo "No changes."
           fi
+
+      # 5.5) FBNeo ミラーの古い世代を削除（最新2世代のみ保持）
+      #      manifest の push 成功後にだけ実行し、失敗時は古いアセットを残す
+      - name: Cleanup old FBNeo mirror assets
+        if: success()
+        shell: pwsh
+        env:
+          MANIFEST_REPO_DIR: ${{ github.workspace }}\manifest
+          GH_REPO: dondonoobo/my-scoop-bucket
+          GITHUB_TOKEN: ${{ secrets.MANIFEST_PUSH_TOKEN }}
+        run: |
+          & "$env:GITHUB_WORKSPACE\updater\scripts\update-fbneo-nightly.ps1" -CleanupOnly
 
       # 6) アップデーターリポジトリのログをコミット＆プッシュ
       - name: Commit & push log changes
