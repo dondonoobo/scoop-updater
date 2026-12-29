@@ -27876,3 +27876,15 @@
 [putty-ranvis.json] Current=0.85.20260820  Latest=0.85.20260820
 [putty-ranvis.json] 0.85.20260820 (Up to date, mirror exists)
 --------------------------------------------------
+2026/12/29 13:26:49 - [FBNeo] Mirror & Update Started
+[fbneo-nightly.json] Current=v20261229081025-f0e2a07  Latest=v20261229081025-f0e2a07
+[fbneo-nightly.json] v20261229081025-f0e2a07 (Up to date, mirror exists)
+--------------------------------------------------
+2026/12/29 13:26:53 - [PuTTY-ranvis] Mirror & Update Started
+[putty-ranvis.json] Fetching https://www.ranvis.com/putty ...
+[putty-ranvis.json] Current=0.85.20260820  Latest=0.85.20260820
+[putty-ranvis.json] 0.85.20260820 (Up to date, mirror exists)
+--------------------------------------------------
+2026/12/29 13:26:55 - [FBNeo] Mirror Cleanup Started
+[fbneo-nightly.json] No old mirror assets to delete (keep: v20261229081025-f0e2a07, v20261229071650-467998a).
+--------------------------------------------------
