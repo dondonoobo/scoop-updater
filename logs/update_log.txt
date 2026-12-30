@@ -28278,3 +28278,15 @@
 [fbneo-nightly.json] Deleted old mirror asset: windows-x86_32-v20261230104919-fde60dd.zip
 [fbneo-nightly.json] Deleted old mirror asset: windows-x86_64-v20261230104919-fde60dd.zip
 --------------------------------------------------
+2026/12/30 19:24:35 - [FBNeo] Mirror & Update Started
+[fbneo-nightly.json] Current=v20261230173828-9104c55  Latest=v20261230173828-9104c55
+[fbneo-nightly.json] v20261230173828-9104c55 (Up to date, mirror exists)
+--------------------------------------------------
+2026/12/30 19:24:38 - [PuTTY-ranvis] Mirror & Update Started
+[putty-ranvis.json] Fetching https://www.ranvis.com/putty ...
+[putty-ranvis.json] Current=0.85.20260820  Latest=0.85.20260820
+[putty-ranvis.json] 0.85.20260820 (Up to date, mirror exists)
+--------------------------------------------------
+2026/12/30 19:24:40 - [FBNeo] Mirror Cleanup Started
+[fbneo-nightly.json] No old mirror assets to delete (keep: v20261230173828-9104c55, v20261230154141-b365581).
+--------------------------------------------------
