@@ -28527,3 +28527,15 @@
 2026/12/31 13:24:38 - [FBNeo] Mirror Cleanup Started
 [fbneo-nightly.json] No old mirror assets to delete (keep: v20261231070241-2c4e83f, v20261231061751-53cbb28).
 --------------------------------------------------
+2026/12/31 14:24:42 - [FBNeo] Mirror & Update Started
+[fbneo-nightly.json] Current=v20261231070241-2c4e83f  Latest=v20261231070241-2c4e83f
+[fbneo-nightly.json] v20261231070241-2c4e83f (Up to date, mirror exists)
+--------------------------------------------------
+2026/12/31 14:24:46 - [PuTTY-ranvis] Mirror & Update Started
+[putty-ranvis.json] Fetching https://www.ranvis.com/putty ...
+[putty-ranvis.json] Current=0.85.20260820  Latest=0.85.20260820
+[putty-ranvis.json] 0.85.20260820 (Up to date, mirror exists)
+--------------------------------------------------
+2026/12/31 14:24:48 - [FBNeo] Mirror Cleanup Started
+[fbneo-nightly.json] No old mirror assets to delete (keep: v20261231070241-2c4e83f, v20261231061751-53cbb28).
+--------------------------------------------------
