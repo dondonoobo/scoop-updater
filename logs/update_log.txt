@@ -28953,3 +28953,21 @@
 2027/01/01 20:24:15 - [FBNeo] Mirror Cleanup Started
 [fbneo-nightly.json] No old mirror assets to delete (keep: v20270101184608-725e7e0, v20270101155232-d2e89b2).
 --------------------------------------------------
+2027/01/01 21:24:15 - [FBNeo] Mirror & Update Started
+[fbneo-nightly.json] Current=v20270101184608-725e7e0  Latest=v20270101204712-1cddb19
+[fbneo-nightly.json] New version detected: v20270101184608-725e7e0 -> v20270101204712-1cddb19
+[fbneo-nightly.json] Downloading windows-x86_64.zip ...
+[fbneo-nightly.json] Downloading windows-x86_32.zip ...
+[fbneo-nightly.json] Uploading 2 asset(s) to dondonoobo/my-scoop-bucket (tag: fbneo-nightly-latest) ...
+[fbneo-nightly.json] gh upload output: 
+[fbneo-nightly.json] Updated: v20270101184608-725e7e0 -> v20270101204712-1cddb19
+--------------------------------------------------
+2027/01/01 21:24:35 - [PuTTY-ranvis] Mirror & Update Started
+[putty-ranvis.json] Fetching https://www.ranvis.com/putty ...
+[putty-ranvis.json] Current=0.85.20260820  Latest=0.85.20260820
+[putty-ranvis.json] 0.85.20260820 (Up to date, mirror exists)
+--------------------------------------------------
+2027/01/01 21:24:38 - [FBNeo] Mirror Cleanup Started
+[fbneo-nightly.json] Deleted old mirror asset: windows-x86_32-v20270101155232-d2e89b2.zip
+[fbneo-nightly.json] Deleted old mirror asset: windows-x86_64-v20270101155232-d2e89b2.zip
+--------------------------------------------------
