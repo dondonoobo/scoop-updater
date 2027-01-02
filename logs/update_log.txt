@@ -29001,3 +29001,14 @@
 2027/01/01 23:25:12 - [FBNeo] Mirror Cleanup Started
 [fbneo-nightly.json] No old mirror assets to delete (keep: v20270101221239-579b127, v20270101204712-1cddb19).
 --------------------------------------------------
+2027/01/02 00:23:56 - [FBNeo] Mirror & Update Started
+2027/01/02 00:23:56 - [FBNeo] ERROR: 
+{
+  "message": "API rate limit exceeded for 68.220.156.144. (But here\u0027s the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)",
+  "documentation_url": "https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting"
+}
+2027/01/02 00:23:56 - [PuTTY-ranvis] Mirror & Update Started
+[putty-ranvis.json] Fetching https://www.ranvis.com/putty ...
+[putty-ranvis.json] Current=0.85.20260820  Latest=0.85.20260820
+[putty-ranvis.json] 0.85.20260820 (Up to date, mirror exists)
+--------------------------------------------------
